@@ -60,10 +60,10 @@
   --type-label-line-height: var(--line-height-tight);
   --type-label-tracking: normal;
 
-  /* control: button, tab and segmented-control labels. */
+  /* control: keep glyphs inside the line box of ellipsized labels. */
   --type-control-size: var(--font-base);
   --type-control-weight: var(--weight-medium);
-  --type-control-line-height: var(--line-height-none);
+  --type-control-line-height: var(--line-height-tight);
   --type-control-tracking: normal;
 
   /* table-header: sentence case, quieter than the cells it labels. */

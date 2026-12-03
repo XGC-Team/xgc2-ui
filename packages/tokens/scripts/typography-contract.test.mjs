@@ -63,6 +63,10 @@ test('roles map onto primitives that both themes define, never literal values', 
   }
 });
 
+test('control labels reserve line space for ascenders and descenders', () => {
+  assert.equal(roles.get('--type-control-line-height'), 'var(--line-height-tight)');
+});
+
 test('the effective v016 scale keeps an 11px floor and distinct steps', () => {
   const steps = ['--font-xs', '--font-sm', '--font-base', '--font-lg', '--font-xl', '--font-2xl']
     .map((token) => pixels(v016.get(token)));

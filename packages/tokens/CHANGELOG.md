@@ -1,5 +1,11 @@
 # @xgc2/ui-tokens
 
+## 0.13.1
+
+### Patch Changes
+
+- Give button and tab labels enough line height to show descenders while retaining their fixed control heights and horizontal truncation.
+
 ## 0.13.0
 
 ### Minor Changes

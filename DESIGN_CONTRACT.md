@@ -34,7 +34,7 @@ Typography is chosen by text role, never by container or HTML element. The roles
 | chrome | 13px | regular 400 | control 18px | normal | sans | heading for titles, muted for trails | Panel, WorkspacePanel, Drawer and dialog header titles, breadcrumbs, page titles, workspace tabs |
 | body | 13px | 400 | normal 1.45 | normal | sans | `--color-text` (secondary: muted) | prose, values, ordinary UI text |
 | label | 13px | 400 | tight | normal | sans | `--color-text-muted` | field hint labels and key/value keys |
-| control | 13px | medium 500 | none | normal | sans | control tone | buttons, tabs, segmented controls |
+| control | 13px | medium 500 | tight | normal | sans | control tone | buttons, tabs, segmented controls |
 | table-header | `--font-sm` 12px | 500 | tight | normal | sans | muted | table headers, sentence case |
 | table-cell | 13px | 400 | normal | normal | sans | text | table cells |
 | meta | 12px | 400 | normal | normal | sans | muted | hints, descriptions, timestamps, list metadata |

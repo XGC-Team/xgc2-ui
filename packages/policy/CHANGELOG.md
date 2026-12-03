@@ -1,5 +1,13 @@
 # @xgc2/ui-policy
 
+## 0.18.23
+
+### Patch Changes
+
+- Give button and tab labels enough line height to show descenders while retaining their fixed control heights and horizontal truncation.
+- Updated dependencies
+  - @xgc2/ui-react@0.18.23
+
 ## 0.18.22
 
 ### Patch Changes
