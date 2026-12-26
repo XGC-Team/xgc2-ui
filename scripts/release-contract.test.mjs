@@ -71,8 +71,7 @@ test('pins every workflow action to its reviewed commit and uses the XGC2 build 
 
     const actionReferences = [...source.matchAll(/^\s*-\s+uses:\s*([^\s#]+)(?:\s+#\s*(v\d+))?\s*$/gm)]
       .map((match) => ({ reference: match[1], major: match[2] }));
-    const expectedCheckouts = name === 'CI' ? 2 : 1;
-    assert.equal(actionReferences.length, expectedCheckouts, `${name} must checkout each declared job`);
+    assert.equal(actionReferences.length, 1, `${name} must checkout each declared job`);
 
     for (const { reference, major } of actionReferences) {
       assert.match(reference, /^[^@\s]+@[0-9a-f]{40}$/, `floating ${name} action: ${reference}`);
@@ -106,4 +105,12 @@ test('prepares release tags through a reviewed annotated main-only path', () => 
   assert.match(prepareWorkflow, /git tag -a "\$\{TAG\}"/);
   assert.match(prepareWorkflow, /git push origin "refs\/tags\/\$\{TAG\}"/);
   assert.match(prepareWorkflow, /gh workflow run "\$\{workflow\}" .* --ref "\$\{TAG\}"/);
+});
+
+test('the shared library check is independent of the retired frontend', () => {
+  assert.match(ciWorkflow, /^  check:$/m);
+  assert.match(ciWorkflow, /pnpm install --frozen-lockfile/);
+  assert.match(ciWorkflow, /pnpm check/);
+  assert.match(ciWorkflow, /python3 -B scripts\/product-frontend\.test\.py/);
+  assert.doesNotMatch(ciWorkflow, /research-frontend|products\/research-os/);
 });
