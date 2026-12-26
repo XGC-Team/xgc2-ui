@@ -4,7 +4,16 @@ import { mkdirSync,readFileSync,readdirSync,writeFileSync } from 'node:fs';
 import { isAbsolute,join,relative,resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const releaseRepository = 'XGC-Team/xgc2-ui';
+export const releaseRepository = 'XGC-Team/xgc-ui';
+
+export function isReleaseOrigin(origin) {
+  const allowed = ['https://github.com/', 'git@github.com:', 'ssh://git@github.com/'];
+  return allowed.some((prefix) => {
+    const url = prefix + releaseRepository;
+    return origin === url || origin === url + '.git';
+  });
+}
+
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const packageFamilies = { package:['tokens','react','workflow'],policy:['policy'] };
@@ -88,7 +97,7 @@ export function publishImmutableRelease(options,{ root = sourceRoot,run = execut
 
   try {
     assertClean();
-    if (!/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)XGC-Team\/xgc2-ui(?:\.git)?$/.test(git('remote','get-url','origin'))) {
+    if (!isReleaseOrigin(git('remote','get-url','origin'))) {
       throw new Error('origin must be the canonical UI repository');
     }
     command('git',['fetch','--no-recurse-submodules','origin','main','--tags']);

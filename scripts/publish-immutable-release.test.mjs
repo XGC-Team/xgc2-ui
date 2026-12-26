@@ -4,7 +4,7 @@ import { copyFileSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync } 
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
-import { parseReleaseArguments,publishImmutableRelease,releaseRepository } from './publish-immutable-release.mjs';
+import { parseReleaseArguments,publishImmutableRelease,releaseRepository,isReleaseOrigin } from './publish-immutable-release.mjs';
 
 const actual = (program,args,{ cwd,binary = false } = {}) => {
   const value = spawnSync(program,args,{ cwd,encoding:binary ? null : 'utf8',maxBuffer:16 * 1024 * 1024 });
@@ -198,4 +198,15 @@ test('hosted publication refuses retries, push events, and an unannotated tag', 
   assert.throws(() => f.release({ executor:'github-actions' },{ ...environment,GITHUB_EVENT_NAME:'push' }),/first explicit dispatch/);
   f.git('tag','v0.16.1');f.git('push','origin','refs/tags/v0.16.1');
   assert.throws(() => f.release({ executor:'github-actions' },environment),/must be annotated/);
+});
+
+test('only the canonical repository owns UI releases after the rename', () => {
+  assert.equal(releaseRepository, 'XGC-Team/xgc-ui');
+  for (const prefix of ['https://github.com/', 'git@github.com:', 'ssh://git@github.com/']) {
+    for (const suffix of ['', '.git']) {
+      assert.equal(isReleaseOrigin(prefix + 'XGC-Team/xgc-ui' + suffix), true);
+      assert.equal(isReleaseOrigin(prefix + 'XGC-Team/xgc2-ui' + suffix), false);
+      assert.equal(isReleaseOrigin(prefix + 'Other/xgc-ui' + suffix), false);
+    }
+  }
 });
