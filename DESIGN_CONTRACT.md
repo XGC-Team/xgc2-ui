@@ -1,6 +1,6 @@
 # XGC2 Web UI Contract
 
-This document governs the shared UI packages and frontends using the XGC2 family. Co-location in this repository does not impose a common product shell: XGC2 preserves its existing controls and behavior, while Research OS maintains its Atlas frontend independently. Research product composition is defined in `products/research-os/DESIGN_SYSTEM.md`. Consumers of shared controls must preserve those controls' interaction and chrome contracts.
+This document governs the XGC2 family of shared UI packages. The ground station owns its application shell and preserves its existing controls and behavior. Consumers of shared controls must preserve their interaction and chrome contracts.
 
 ## Shared foundation
 
@@ -108,7 +108,7 @@ Typography is chosen by text role, never by container or HTML element. The roles
 
 ## Conversation and agent interaction
 
-- Human/agent timelines use `ConversationRegion`; messages use `ConversationMessage`; prompt entry uses `ConversationComposer`; tool calls, decisions, and bounded agent work use `AgentActivity`. Research or future products reuse the same contract rather than recreating a chat skin.
+- Human/agent timelines use `ConversationRegion`; messages use `ConversationMessage`; prompt entry uses `ConversationComposer`; tool calls, decisions, and bounded agent work use `AgentActivity`.
 - The shared foundation owns live-log roles, internal scrolling, speaker alignment, author/time placement, textarea and action geometry, Enter-to-send, Shift+Enter newline, IME safety, activity disclosure, and reduced-motion behavior. Products own transport, domain data, permissions, and follow-tail policy.
 - Agent messages are quiet document-like content. Operator messages may use one complete neutral control surface. Avatars are unframed identity affordances, never colored discs that imply health or connection.
 - `AgentActivity` always uses one neutral surface. A tool, request, or decision may show `StatusText`, but status must never tint, glow, animate, stripe, or otherwise change the enclosing material.

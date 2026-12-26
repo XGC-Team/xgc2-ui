@@ -1,8 +1,7 @@
 # XGC2 UI 0.16 — Product System
 
-0.16 is not a reskin. It replaces page-by-page visual tuning with a small set
-of product-system invariants shared by XGC2, Research, Agent Hub and future
-Workbench products.
+Version 0.16 defines shared design rules for the XGC2 ground station and
+other workbench applications.
 
 ## 1. Visual foundation: monochrome first
 
