@@ -18,7 +18,7 @@ catalog:
   react-dom: 19.2.1
   typescript: 5.9.3
   vite: 7.3.8
-  vitest: 4.1.6
+  vitest: 4.1.11
 
 minimumReleaseAgeExclude:
   - '@changesets/apply-release-plan@8.0.0'
