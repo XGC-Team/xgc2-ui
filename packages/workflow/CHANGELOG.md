@@ -1,5 +1,11 @@
 # @xgc2/ui-workflow
 
+## 0.5.0
+
+### Minor Changes
+
+- Export WorkflowSubgraphFrame to group inline subgraphs on the workflow canvas.
+
 ## 0.4.6
 
 ### Patch Changes
